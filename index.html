@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Riverside ED — Day 1</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="viewport"></div>
+      <div id="fail-flash" hidden></div>
+
+      <div id="boot">
+        <div class="brief">
+          <p class="eyebrow">Two-week floor · 10 days · multiple tries</p>
+          <h1>We show you. Then you do it.</h1>
+          <p class="sub">
+            Each step is taught first. Then you perform it. Miss a detail, skip
+            a process, or fail the quiz and that step is taken back — you
+            relearn it. Three strikes and the shift restarts.
+          </p>
+
+          <div class="brief-grid">
+            <figure class="plan">
+              <svg viewBox="0 0 420 220" role="img" aria-label="ED lobby floor plan">
+                <rect class="plan-bg" x="0" y="0" width="420" height="220" rx="8" />
+                <rect class="rm hall" x="20" y="18" width="380" height="28" />
+                <text x="210" y="37" class="lbl">Doors — walk-in</text>
+                <rect class="rm rec" x="28" y="58" width="150" height="70" />
+                <text x="103" y="88" class="lbl">Waiting chairs</text>
+                <rect class="rm or" x="198" y="70" width="70" height="48" />
+                <text x="233" y="98" class="lbl">Window</text>
+                <rect class="rm ahu" x="290" y="58" width="100" height="70" />
+                <text x="340" y="88" class="lbl">Reyes · triage</text>
+                <rect class="rm soil" x="150" y="148" width="120" height="50" />
+                <text x="210" y="170" class="lbl">You · computer</text>
+                <rect class="rm rec" x="28" y="148" width="100" height="50" />
+                <text x="78" y="178" class="lbl">Okonkwo, MD</text>
+              </svg>
+              <figcaption>Day 1 mission: Maria Soto walks in. Register, seat, Reyes, chart.</figcaption>
+            </figure>
+
+            <ol id="campaign-days" class="campaign"></ol>
+          </div>
+
+          <button id="jack-start" type="button">Play Day 1</button>
+          <p class="hint">WASD move · click look · E act · teach first, then your turn</p>
+        </div>
+      </div>
+
+      <div id="hud" hidden>
+        <header class="top">
+          <div class="brand">
+            <span class="pulse"></span>
+            <span id="brand-name">S. Chen, RN · Registration 1</span>
+          </div>
+          <div class="stats">
+            <span id="hud-day">Day 1 / 10</span>
+            <span id="hud-attempt">Try 1</span>
+            <span id="hud-score">0</span>
+            <span id="hud-strikes">0 / 3 strikes</span>
+            <span id="clock">00:00</span>
+          </div>
+        </header>
+
+        <aside id="skills">
+          <h2>Mission steps</h2>
+          <ol id="skill-list"></ol>
+        </aside>
+
+        <section id="room-chip">
+          <p id="room-name">Registration 1</p>
+          <p id="room-look">WASD walk · click to look · E uses what you are facing</p>
+        </section>
+
+        <p id="speech" hidden></p>
+        <p id="prompt" hidden><kbd>E</kbd> <span id="prompt-skill"></span></p>
+
+        <footer class="bottom">
+          <span id="progress-label">0 / 7 steps</span>
+          <div class="bar"><i id="progress-bar"></i></div>
+        </footer>
+      </div>
+
+      <div id="teach" hidden>
+        <div class="teach-card">
+          <p class="teach-kicker" id="teach-kicker">TEACH · Step 1 of 7</p>
+          <h2 id="teach-title"></h2>
+          <p id="teach-why" hidden></p>
+          <p id="teach-watch"></p>
+          <ul id="teach-facts"></ul>
+          <div id="teach-quiz" hidden>
+            <p id="quiz-q"></p>
+            <div id="quiz-opts"></div>
+          </div>
+          <button id="teach-go" type="button">Now you do it</button>
+        </div>
+      </div>
+
+      <div id="emr" hidden>
+        <div class="emr-shell">
+          <header class="emr-top">
+            <div>
+              <strong>Riverside Medical Center</strong>
+              <span>ED Registration · Workstation 1 · Chen, S. RN</span>
+            </div>
+            <button id="emr-close" type="button">Close</button>
+          </header>
+          <p class="emr-banner">Ask her. Type what she said. Wrong detail is a strike and a relearn.</p>
+          <form id="emr-form">
+            <div class="field" data-step="identify">
+              <label for="emr-name">Legal name</label>
+              <div class="ask-row">
+                <input id="emr-name" autocomplete="off" placeholder="Last, First Middle" />
+                <button type="button" data-ask="name">Ask</button>
+              </div>
+            </div>
+            <div class="field" data-step="identify">
+              <label for="emr-dob">Date of birth</label>
+              <div class="ask-row">
+                <input id="emr-dob" autocomplete="off" placeholder="MM/DD/YYYY" />
+                <button type="button" data-ask="name">Ask</button>
+              </div>
+            </div>
+            <div class="field wide" data-step="complaint">
+              <label for="emr-complaint">Chief complaint — her words</label>
+              <div class="ask-row">
+                <textarea id="emr-complaint" rows="2" placeholder="Why is she here today?"></textarea>
+                <button type="button" data-ask="complaint">Ask</button>
+              </div>
+            </div>
+            <div class="field" data-step="allergies-meds">
+              <label for="emr-allergies">Allergies</label>
+              <div class="ask-row">
+                <input id="emr-allergies" autocomplete="off" placeholder="Drug and reaction" />
+                <button type="button" data-ask="allergies">Ask</button>
+              </div>
+            </div>
+            <div class="field" data-step="allergies-meds">
+              <label for="emr-meds">Home medications</label>
+              <div class="ask-row">
+                <input id="emr-meds" autocomplete="off" placeholder="Name, dose, frequency" />
+                <button type="button" data-ask="meds">Ask</button>
+              </div>
+            </div>
+            <div class="field" data-step="emergency">
+              <label for="emr-e-name">Emergency contact</label>
+              <div class="ask-row">
+                <input id="emr-e-name" autocomplete="off" placeholder="Name" />
+                <button type="button" data-ask="emergency">Ask</button>
+              </div>
+            </div>
+            <div class="field" data-step="emergency">
+              <label for="emr-e-phone">Emergency phone</label>
+              <div class="ask-row">
+                <input id="emr-e-phone" autocomplete="off" placeholder="555-0000" />
+                <button type="button" data-ask="emergency">Ask</button>
+              </div>
+            </div>
+            <ul id="emr-errors" hidden></ul>
+            <button id="emr-save" type="submit">Lock this step</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="chart" hidden>
+        <div class="emr-shell chart-shell">
+          <header class="emr-top">
+            <div>
+              <strong>ED Physician chart</strong>
+              <span>Okonkwo, A. MD · read-only</span>
+            </div>
+          </header>
+          <p id="chart-banner" class="emr-banner"></p>
+          <div id="chart-body"></div>
+        </div>
+      </div>
+
+      <div id="fail-shift" hidden>
+        <div class="end-card fail-card">
+          <p class="neo">Shift failed.</p>
+          <p id="fail-copy" class="after-sub"></p>
+          <button id="fail-retry" type="button">Try Day 1 again</button>
+        </div>
+      </div>
+
+      <div id="complete" hidden>
+        <div class="end-card">
+          <p class="neo">Mission clear. The chart is what you built.</p>
+          <p id="complete-stats" class="after-sub"></p>
+          <button id="again" type="button">Run Day 1 again</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
